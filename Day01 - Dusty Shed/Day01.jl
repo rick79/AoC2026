@@ -1,9 +1,9 @@
 function read_data(path::String)
-    d = Dict{Int, Int}()
-    for id ∈ parse.(Int, readlines(path))
-        d[id] = get(d, id, 0) + 1
-    end
-    return sort([(k, v) for (k, v) ∈ d], by = x -> x[2])
+   d = Dict{Int, Int}()
+   for id ∈ parse.(Int, readlines(path))
+       d[id] = get(d, id, 0) + 1
+   end
+   return sort([(k, v) for (k, v) ∈ d], by = x -> x[2])
 end
 
 function part_one(list::Vector{Tuple{Int, Int}})
