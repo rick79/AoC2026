@@ -18,6 +18,6 @@ function part_two(list::Vector{Tuple{Int, Int}})
     println("Part Two: $res")
 end
 
-data = read_data("./Day01 - Dusty Shed/data.txt")
+data = read_data("./Day01 - Dusty Shed/data.txt") #144.167 μs (4080 allocations: 329.89 KiB)
 part_one(data)
 part_two(data)

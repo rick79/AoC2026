@@ -66,3 +66,51 @@ Your puzzle answer was `49776384`.
 
 # My solution
 An easy starting problem. Read the input, use a dictionary to count each ID, flatten to a list of tuples and sort based in the count. For part one take the last three elements of the list, for part two the three first.
+
+I tried two different ways of reading and preparing the puzzle input.
+
+Version 1
+```
+function read_data(path::String)
+    d = Dict{Int, Int}()
+    for id ∈ parse.(Int, readlines(path))
+        d[id] = get(d, id, 0) + 1
+    end
+    return sort([(k, v) for (k, v) ∈ d], by = x -> x[2])
+end
+
+BenchmarkTools.Trial: 10000 samples with 1 evaluation per sample.
+ Range (min … max):   87.125 μs …   1.767 ms  ┊ GC (min … max): 0.00% … 93.43%
+ Time  (median):      96.125 μs               ┊ GC (median):    0.00%
+ Time  (mean ± σ):   105.235 μs ± 106.623 μs  ┊ GC (mean ± σ):  9.06% ±  8.23%
+
+    ▅▅▃▁▁       ▃█▆▁                                             
+  ▃▇██████▇▆▆▆▆▇██████▇▅▄▄▄▃▃▃▃▃▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▁▂▂ ▄
+  87.1 μs          Histogram: frequency by time          127 μs <
+
+ Memory estimate: 272.48 KiB, allocs estimate: 4060.
+```
+
+Version 2
+```
+function read_data(path::String)
+    list = parse.(Int, readlines(path))
+    d = Dict([i => count(x -> x == i, list) for i ∈ unique(list)])
+    return sort([(k, v) for (k, v) ∈ d], by = x -> x[2])
+end
+
+BenchmarkTools.Trial: 10000 samples with 1 evaluation per sample.
+ Range (min … max):  144.792 μs …   3.616 ms  ┊ GC (min … max): 0.00% … 0.00%
+ Time  (median):     156.875 μs               ┊ GC (median):    0.00%
+ Time  (mean ± σ):   170.898 μs ± 125.146 μs  ┊ GC (mean ± σ):  6.73% ± 9.08%
+
+  █▇▃                                                           ▁
+  ████▆▅▄▅▄▁▁▁▁▁▁▁▄▅▄▅▄▄▃▃▁▃▃▃▁▁▃▁▁▁▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▃▄▄▅▆ █
+  145 μs        Histogram: log(frequency) by time       1.04 ms <
+
+ Memory estimate: 329.89 KiB, allocs estimate: 4080.
+```
+
+Stylistically I prefer version 2 since it is more concise. But version 1 was almost twice as fast. 
+
+
