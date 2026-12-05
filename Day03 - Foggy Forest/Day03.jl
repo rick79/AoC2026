@@ -8,8 +8,8 @@ function part_one(map::Matrix)
     h = last(axes(map, 1))
     w = last(axes(map, 2))
     for p ∈ findall(f -> f == '#', map)
-        for hc ∈ findall(f -> f == '#', map[p[1], (p[2]+1):end]) .+ (p[2] - 1)
-            Δ = hc - p[2] + 1
+        for c ∈ findall(f -> f == '#', map[p[1], (p[2]+1):end]) .+ (p[2] - 1)
+            Δ = c - p[2] + 1
             if  p[1] + Δ <= h && 
                 p[2] + Δ <= w && 
                 map[p[1], p[2] + Δ] == '#' && 
@@ -25,20 +25,16 @@ end
 
 function part_two(map::Matrix)
     res = 0
-    h = last(axes(map, 1))
-    w = last(axes(map, 2))
-    for y ∈ range(1, h)
-        for x ∈ range(1, w)
-            for s ∈ range(1, w - x)
-                for Θ ∈ range(1, s)
-                    if  x + s <= w && 
-                        y + s <= h &&
-                        map[y, x + Θ] == '#' &&
-                        map[y + Θ, x + s] == '#' &&
-                        map[y + s - Θ, x] == '#' &&
-                        map[y + s, x + s - Θ] == '#'
-                        res += 1
-                    end
+    for o ∈ findall(f -> f == '#', map)
+        for c ∈ findall(f -> f == '#', map[o[1]:end, (o[2]+1):end]) .+ (o - CartesianIndex(1, 0))
+            if o != c
+                d = abs(c[1] - o[1]) + abs(c[2] - o[2])
+                Δ = c[1] - o[1]
+                if  checkbounds(Bool, map, o[1] + d - Δ , o[2] - Δ) && 
+                    checkbounds(Bool, map, o[1] + d, o[2] + d - 2 * Δ) && 
+                    map[o[1] + d - Δ, o[2] - Δ] == '#' &&
+                    map[o[1] + d, o[2] + d - 2*Δ] == '#'
+                    res += 1
                 end
             end
         end
