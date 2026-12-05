@@ -2,7 +2,7 @@ function read_data(path::String)
     return readlines(path)
 end
 
-function mcmp(code::String, n::Int)
+function cmp(code::String, n::Int)
     pattern = fill('?', n)
     for i ∈ 0:(length(code) - 1)
         ii = (i % n) + 1
@@ -16,7 +16,7 @@ function part_one(codes::Vector{String})
     res = 0
     for code ∈ codes
         for n ∈ eachindex(code)
-            if mcmp(code, n)
+            if cmp(code, n)
                 res += n
                 break
             end
@@ -26,11 +26,12 @@ function part_one(codes::Vector{String})
     println("Part One: $res")
 end
 
+
 function part_two(codes::Vector{String})
     res = 0
     longcode = join(codes)
     for n ∈ eachindex(longcode) 
-        if mcmp(longcode, n)
+        if cmp(longcode, n)
             res += n
             break
         end
