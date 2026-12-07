@@ -39,7 +39,7 @@ function part_one(instructions::Vector{Vector{Any}})
     end
 
     res = inner("SHOVEL")
-    #@assert(res[1] == 18515 && res[2] ==12864)
+    @assert(res[1] == 18515 && res[2] ==12864)
     println("Part One: $(res[1]),$(res[2])")
 end
 
