@@ -261,6 +261,30 @@ Your puzzle answer was `969026638395306`.
 
 **The first half of this puzzle is complete! It provides one gold star: \*\***
 
+## Part Two
+
+As you walk through the rooms of the seemingly-endless workshop, you pass Elves working at all sorts of different stations making all sorts of different presents. It's a good thing you got here when you did; many of them really do seem like they're running low on supplies.
+
+The Elves making the drum sets and weather books are almost out of **thunder**.
+
+The Elves making the candles and soaps are short on **petrichor**.
+
+The Elves making the science kits, computers, and magic wands are clearly in need of more **neutrinos**,** magic smoke**, and **pixie dust**.
+
+The Elves making the dice for board games and tabletop role-playing games seem certain that they have no more **quantum uncertainty**.
+
+The Elves making the very cool math and art projects are clearly lacking enough **parabolas** and **pi**.
+
+There is even a group of Elves making fancy sensors, clocks, and memory units out of their limited stash of **time crystals**!
+
+You and the Elves from the train finally reach the receiving department after walking for what feels like forever. As you look around the department, it seems like the one thing they have plenty of is **Christmas magic**. You just need to deliver everything else.
+
+If you like, you can Deliver the Supplies Again.
+
+**Both parts of this puzzle are complete! They provide two gold stars: \*\***
+
+At this point, all that is left is for you to admire your Advent calendar.
+
 ## My solution
 This was a tough one for sure. Simply recursivly expanding all rooms will not work. The final part, traversing a mundane room is easy. I used the floyd-warshall algorithm I wrote for day 6 to get the distances between all doors. And while we are talking about doors, if we look at the puzzle input there are a lot of dead ends and blocking rooms. So many and so placed so that I am pretty sure that for each recurson there is only one viable door on each edge, placed at the same locations as in the mundane rooms. This is an assumption, one that worked for my puzzle input. YMMV. This means that the problem is easily divided into subproblems consisting of traversing a single recursion of a room, and for each position in that room traversing the recursion below of the positions room. Down to the mundane room. There is an extra step between each room, since the traversion goes from a start position top an end position in that room, the step to go to the next room has to be counted too. This is easily implemented by a recursive function with memoization to speed it up (no need to recalculate recursions of rooms we have already traversed). The hard part for me was getting the different directions we are entering and exiting rooms right since I managed to get the entry for the current rooom recursion mixed up with each positions entry direction.
 
